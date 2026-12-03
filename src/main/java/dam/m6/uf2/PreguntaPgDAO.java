@@ -15,33 +15,6 @@ public class PreguntaPgDAO {
         this.conn = conn;
     }
 
-    public void add(Pregunta item) {
-        if (conn == null)
-            return;
-
-        String sql = "INSERT INTO preguntes (pregunta, op1, op2, op3, op4, resposta) "
-                   + "VALUES (?, ?, ?, ?, ?, ?)";
-
-        try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setString(1, item.getPregunta());
-            ps.setString(2, item.getOp1());
-            ps.setString(3, item.getOp2());
-            ps.setString(4, item.getOp3());
-            ps.setString(5, item.getOp4());
-            ps.setInt(6, item.getResposta());
-
-            ps.executeUpdate();
-
-            // Recuperem l'id autogenerat per la BD
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                if (keys.next()) {
-                    item.setId(keys.getInt("id"));
-                }
-            }
-        } catch (SQLException e) {
-            System.err.println("Error al afegir la pregunta: " + e.getMessage());
-        }
-    }
 
     public List<Pregunta> getAll() {
         List<Pregunta> preguntes = new ArrayList<>();
@@ -51,44 +24,29 @@ public class PreguntaPgDAO {
 
         String sql = "SELECT id, pregunta, op1, op2, op3, op4, resposta FROM preguntes";
 
-        try (Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
-
-            while (rs.next()) {
-                System.out.println("Pregunta trobada: " + rs.getString("pregunta"));
-                Pregunta p = new Pregunta(
-                        rs.getInt("id"),
-                        rs.getString("pregunta"),
-                        rs.getString("op1"),
-                        rs.getString("op2"),
-                        rs.getString("op3"),
-                        rs.getString("op4"),
-                        rs.getInt("resposta"));
-                preguntes.add(p);
-            }
-
-        } catch (SQLException e) {
-            System.err.println("Error al buscar preguntes: " + e.getMessage());
-        }
+        /******
+         * EXERCICI 2: Implementa el mètode getAll() per recuperar totes les preguntes de la base de dades i retornar-les com una llista d'objectes Pregunta.
+         * 1. Crea un PreparedStatement amb la consulta SQL.    
+         * 2. Executa la consulta i obté un ResultSet amb les preguntes.
+         * 3. Itera sobre el ResultSet i crea un objecte Pregunta per cada fila, afegint-lo a la llista de preguntes.
+         * 4. Retorna la llista de preguntes.   
+         *************/
 
         return preguntes;
     }
 
-    public boolean preguntaExists(String enunciat) {
+    public void add(Pregunta item) {
         if (conn == null)
-            return false;
+            return;
 
-        String sql = "SELECT 1 FROM preguntes WHERE pregunta = ?";
+        String sql = "INSERT INTO preguntes (pregunta, op1, op2, op3, op4, resposta) "
+                   + "VALUES (?, ?, ?, ?, ?, ?)";
 
-        try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, enunciat);
-            try (ResultSet rs = ps.executeQuery()) {
-                return rs.next();
-            }
-        } catch (SQLException e) {
-            System.err.println("Error al comprovar la pregunta: " + e.getMessage());
-        }
-        return false;
-    }
-
+        /******
+         * EXERCICI 3: Implementa el mètode add() per afegir una nova pregunta a la base de dades.
+         * 1. Crea un PreparedStatement amb la consulta SQL.
+         * 2. Assigna els valors dels paràmetres del PreparedStatement amb les propietats de l'objecte Pregunta.
+         * 3. Executa l'actualització i comprova si s'ha afegit correctament.
+         *************/
+    }  
 }

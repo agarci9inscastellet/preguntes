@@ -18,27 +18,27 @@ public class PreguntaHibernatePgDAO {
         this.sessionFactory = sessionFactory;
     }
 
-    public void add(Pregunta pregunta) {
-        Transaction transaction = null;
-        try (Session session = sessionFactory.openSession()) {
-            transaction = session.beginTransaction();
-            session.persist(pregunta);
-            transaction.commit();
-        } catch (Exception e) {
-            if (transaction != null) {
-                transaction.rollback();
-            }
-            throw e;
-        }
+    public List<Pregunta> getAll() {
+        /**
+         * EXERCICI 5: Implementa el mètode getAll() per recuperar totes les preguntes de la base de dades utilitzant Hibernate i retornar-les com una llista d'objectes Pregunta.
+         * 1. Obre una sessió amb el sessionFactory.    
+         * 2. Crea una consulta per obtenir totes les preguntes.
+         * 3. Executa la consulta i obté una llista d'objectes Pregunta.
+         * 4. Retorna la llista de preguntes.   
+         */
+        return null; // retorna la llista de preguntes obtinguda de la base de dades
     }
 
-    public List<Pregunta> getAll() {
-        try (Session session = sessionFactory.openSession()) {
-            Query<Pregunta> query =
-                    session.createQuery("FROM Pregunta", Pregunta.class);
-            return query.getResultList();
-        }
+    public void add(Pregunta pregunta) {
+
+        /***
+         * EXERCICI 6: Implementa el mètode add() per afegir una nova pregunta a la base de dades utilitzant Hibernate.
+         * 1. Obre una sessió amb el sessionFactory.
+         * 2. Inicia una transacció.
+         * 3. Guarda l'objecte Pregunta a la base de dades.             
+         */
     }
+
 
     public List<Pregunta> getByText(String text) {
         try (Session session = sessionFactory.openSession()) {

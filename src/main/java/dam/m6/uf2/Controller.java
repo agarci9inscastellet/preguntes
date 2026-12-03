@@ -16,15 +16,30 @@ public class Controller {
 	}
 
 	private void init() {
-		this.conn = ConnectionManager.getConnection("database.xml");
-		this.sessionFactory = new Configuration()
-				.configure("hibernate.cfg.xml")
-				.addAnnotatedClass(Pregunta.class)
-				.buildSessionFactory();
+		/**
+		 * Connexió JDBC  
+		 * 
+		 * EXERCICI 1: 
+		 * Aconsegueix una connexió a la base de dades 
+		 * utilitzant la classe ConnectionManager.
+		 * 
+		 * Crea una instància de PreguntaPgDAO amb la connexió establerta.
+		 */
+		PreguntaPgDAO preguntaPgDAO = null;//SUBSTITUEIX AQUESTA LÍNIA AMB EL CÒDIGO PER ACREAR LA CONNEXIÓ I EL DAO
+
+		
+		/**
+		 * 
+		 * CONNEXIÓ HIBERNATE
+		 * 
+		 * EXERCICI 4: Aconsegueix una instància de SessionFactory utilitzant la configuració d'Hibernate.
+		 * Crea una instància de PreguntaHibernatePgDAO amb la SessionFactory establerta.
+		 */
+
+		PreguntaHibernatePgDAO preguntaHibernatePgDAO = null; //SUBSTITUEIX AQUESTA LÍNIA AMB EL CÒDIGO PER ACREAR EL DAO HIBERNATE
+
 
 		MainView mainView = new MainView();
-		PreguntaPgDAO preguntaPgDAO = new PreguntaPgDAO(conn);
-		PreguntaHibernatePgDAO preguntaHibernatePgDAO = new PreguntaHibernatePgDAO(sessionFactory);
 
 		int option;
 		do {
