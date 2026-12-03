@@ -1,23 +1,37 @@
 package dam.m6.uf2;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
-
-
+@Entity
+@Table(name = "preguntes")
 public class Pregunta {
 
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private int id;
 
+    @Column(name = "pregunta", nullable = false)
     private String pregunta;
 
+    @Column(name = "op1", nullable = false)
     private String op1;
 
+    @Column(name = "op2", nullable = false)
     private String op2;
 
+    @Column(name = "op3", nullable = false)
     private String op3;
 
+    @Column(name = "op4", nullable = false)
     private String op4;
 
+    @Column(name = "resposta", nullable = false)
     private int resposta;
 
     // Constructor buit (obligatori per a Hibernate)

@@ -2,9 +2,12 @@ package dam.m6.uf2;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
 
 public class Controller {
 	Connection conn;
+	SessionFactory sessionFactory;
 
 	public static void main(String[] args) { 
 		System.out.println("Current directory (aquí heu de posar el XML): " + System.getProperty("user.dir"));
@@ -13,10 +16,15 @@ public class Controller {
 	}
 
 	private void init() {
-
 		this.conn = ConnectionManager.getConnection("database.xml");
+		this.sessionFactory = new Configuration()
+				.configure("hibernate.cfg.xml")
+				.addAnnotatedClass(Pregunta.class)
+				.buildSessionFactory();
+
 		MainView mainView = new MainView();
 		PreguntaPgDAO preguntaPgDAO = new PreguntaPgDAO(conn);
+		PreguntaHibernatePgDAO preguntaHibernatePgDAO = new PreguntaHibernatePgDAO(sessionFactory);
 
 		int option;
 		do {
@@ -29,6 +37,17 @@ public class Controller {
 					Pregunta newPregunta = mainView.showQuestionForm();
 					if (newPregunta != null) {
 						preguntaPgDAO.add(newPregunta);
+					} else {
+						mainView.showError("Error en crear la pregunta.");
+					}
+					break;
+				case 3:
+					mainView.showPreguntes(preguntaHibernatePgDAO.getAll());
+					break;
+				case 4:
+					Pregunta newHibernatePregunta = mainView.showQuestionForm();
+					if (newHibernatePregunta != null) {
+						preguntaHibernatePgDAO.add(newHibernatePregunta);
 					} else {
 						mainView.showError("Error en crear la pregunta.");
 					}
@@ -47,6 +66,9 @@ public class Controller {
 			} catch (SQLException e) {
 				mainView.showError("No s'ha pogut tancar la connexió: " + e.getMessage());
 			}
+		}
+		if (sessionFactory != null) {
+			sessionFactory.close();
 		}
 	}
 }

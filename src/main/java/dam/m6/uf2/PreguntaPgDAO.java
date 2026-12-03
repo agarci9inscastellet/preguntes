@@ -8,14 +8,13 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PreguntaPgDAO implements DAO<Pregunta> {
+public class PreguntaPgDAO {
     private Connection conn;
 
     public PreguntaPgDAO(Connection conn) {
         this.conn = conn;
     }
 
-    @Override
     public void add(Pregunta item) {
         if (conn == null)
             return;
@@ -44,7 +43,6 @@ public class PreguntaPgDAO implements DAO<Pregunta> {
         }
     }
 
-    @Override
     public List<Pregunta> getAll() {
         List<Pregunta> preguntes = new ArrayList<>();
 

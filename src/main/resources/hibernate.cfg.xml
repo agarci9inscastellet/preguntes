@@ -3,7 +3,7 @@
     <session-factory>
         <!-- Conexión a la base de datos -->
         <property name="connection.driver_class">org.postgresql.Driver</property>
-        <property name="connection.url">jdbc:postgresql://localhost:5432/esports</property>        
+        <property name="connection.url">jdbc:postgresql://localhost:5432/preguntes</property>        
         <property name="connection.username">admin@admin.com</property>
         <property name="connection.password">admin</property>
        
@@ -16,6 +16,6 @@
         <property name="format_sql">false</property>
         
         <!-- Mapeo de las clases -->
-        <mapping class="castellet.dam.m12.uf2.hibernate.Preguntes"/>
+        <mapping class="dam.m6.uf2.Pregunta"/>
     </session-factory>
 </hibernate-configuration>

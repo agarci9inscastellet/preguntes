@@ -27,7 +27,7 @@ public class ConnectionManager {
         username = config.getUser();
         password = config.getPassword();
 
-        urlstring = "jdbc:postgresql://localhost:5432/preguntes"; // Aquí heu de construir la URL de connexió
+        urlstring = "jdbc:postgresql://" + host + ":" + port + "/" + database;
 
 
         System.out.println("DEBUG: Dades obtingudes del fitxer XML -> "+ host + " / " + port + " / "+ database + " / "+ username);
